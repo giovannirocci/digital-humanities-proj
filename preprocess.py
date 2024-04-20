@@ -32,15 +32,17 @@ def clean_lines(lines):
     cleaned = []
     for line in lines:
         if line != "\n":
-            line = line.strip()
+            line = line.lstrip()
             cleaned.append(line)
     return cleaned
 
 
-def tokenize(lines):
-    nlp = spacy.load('en_core_web_sm')
+nlp = spacy.load('en_core_web_sm')
 
+
+def tokenize(lines):
     tokenized_lines = []
+
     for line in lines:
         doc = nlp(line)
         tokenized = " ".join([token.text for token in doc])
@@ -61,6 +63,7 @@ def main():
     parser.add_argument('-o', '--output', type=str, help='Path to the preprocessed data', required=True)
     parser.add_argument('-l', '--lowercase', action='store_true', help='Convert text to lowercase')
     parser.add_argument('-rs', '--remove_stopwords', action='store_true', help='Remove stopwords')
+    parser.add_argument('-at', '--already_tokenized', action='store_true', help='Specify if the input is already tokeinzed')
 
     args = parser.parse_args()
 
@@ -73,8 +76,11 @@ def main():
             output_file_path = os.path.join(args.output, f"CLEAN_{filename}")
             lines = remove_boilerplate(input_file_path)
             lines = clean_lines(lines)
-            tokenized = tokenize(lines)
-            write_output(tokenized, output_file_path)
+            if not args.already_tokenized:
+                tokenized = tokenize(lines)
+                write_output(tokenized, output_file_path)
+            else:
+                write_output(lines, output_file_path)
             print(f"Processed {filename}")
 
 
