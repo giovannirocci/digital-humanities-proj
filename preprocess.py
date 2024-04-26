@@ -4,9 +4,8 @@ different kinds of preprocessed data (ex. lowercase/ exclude stopwords/ etc.... 
 
 import os
 import argparse
-import sys
 import regex as re
-import spacy
+import nltk
 
 
 def remove_boilerplate(input_file):
@@ -37,18 +36,15 @@ def clean_lines(lines):
     return cleaned
 
 
-nlp = spacy.load('en_core_web_sm')
-
-
-def tokenize(lines):
-    tokenized_lines = []
-
-    for line in lines:
-        doc = nlp(line)
-        tokenized = " ".join([token.text for token in doc])
-
-        tokenized_lines.append(tokenized)
-    return tokenized_lines
+def split_in_chunks(lines, n):
+    text = ''.join(lines)
+    text = text.replace('\n', ' ')
+    sentences = nltk.sent_tokenize(text)
+    chunks = []
+    for i in range(0, len(sentences), n):
+        chunk = '\n'.join(sentences[i:i + n])
+        chunks.append(chunk)
+    return chunks
 
 
 def write_output(lines, output_file):
@@ -63,7 +59,7 @@ def main():
     parser.add_argument('-o', '--output', type=str, help='Path to the preprocessed data', required=True)
     parser.add_argument('-l', '--lowercase', action='store_true', help='Convert text to lowercase')
     parser.add_argument('-rs', '--remove_stopwords', action='store_true', help='Remove stopwords')
-    parser.add_argument('-at', '--already_tokenized', action='store_true', help='Specify if the input is already tokeinzed')
+    parser.add_argument('-s', '--sentences_number', type=int, help='Number of sentences for each chunk', required=True)
 
     args = parser.parse_args()
 
@@ -73,15 +69,16 @@ def main():
     for filename in os.listdir(args.input):
         if filename.endswith('.txt'):
             input_file_path = os.path.join(args.input, filename)
-            output_file_path = os.path.join(args.output, f"CLEAN_{filename}")
+            output_file_path_base = os.path.join(args.output, f"CLEAN_{os.path.splitext(filename)[0]}")
+
             lines = remove_boilerplate(input_file_path)
             lines = clean_lines(lines)
-            if not args.already_tokenized:
-                tokenized = tokenize(lines)
-                write_output(tokenized, output_file_path)
-            else:
-                write_output(lines, output_file_path)
-            print(f"Processed {filename}")
+            chunks = split_in_chunks(lines, args.sentences_number)
+
+            for i, chunk in enumerate(chunks):
+                output_file_path = f"{output_file_path_base}_{i}.txt"
+                write_output(chunk, output_file_path)
+                print(f"Processed {filename} - Chunk {i}")
 
 
 if __name__ == "__main__":
