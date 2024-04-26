@@ -1,0 +1,4 @@
+1. Splitting of data good as it is? (last chunk of each book what to do? Delete? Treat it as the others?)
+2. Problem with sentence tokenization for expressions such as "Mr." or "Mrs.". Just ignore it? What to do?
+3. Noisy data at beginning of books (Chapters, Authors notes, ...). What to do?
+4. Ask about our timeline until the presentation, is it ok? Should we do more?
