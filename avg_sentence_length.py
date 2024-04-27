@@ -1,5 +1,7 @@
 import os
 import argparse
+import csv
+
 
 def calculate_average_sentence_length(file_path):
     with open(file_path, 'r', encoding='utf-8') as file:
@@ -10,29 +12,26 @@ def calculate_average_sentence_length(file_path):
         average_word_count = total_words / len(lines) if len(lines) > 0 else 0
         return average_word_count, len(lines)  # Return average word count and number of lines
 
+
 def process_directory(directory_path, output_file):
     stats = []
-    total_words = 0
-    total_sentences = 0
 
+    counter = 0
     # Process each file in the directory
     for filename in os.listdir(directory_path):
         file_path = os.path.join(directory_path, filename)
         if os.path.isfile(file_path):
+            counter += 1
             avg_word_count, num_lines = calculate_average_sentence_length(file_path)
-            stats.append(f"{filename}: Average Word Count per Sentence = {avg_word_count:.2f}, Number of Sentences = {num_lines}\n")
-            total_words += avg_word_count * num_lines
-            total_sentences += num_lines
+            stats.append((f"{directory_path.split('/')[1]} {counter}", avg_word_count, num_lines))
 
-    # Calculate total average word count for all files
-    if total_sentences > 0:
-        total_average_word_count = total_words / total_sentences
-        stats.append(f"Total Average Word Count Across All Files = {total_average_word_count:.2f}\n")
-
-    # Write stats to the output file
-    with open(output_file, 'w', encoding='utf-8') as out_file:
-        out_file.writelines(stats)
+    # Write stats to the output CSV file
+    with open(output_file, 'w', newline='', encoding='utf-8') as out_file:
+        csv_writer = csv.writer(out_file)
+        csv_writer.writerow(['Chunk', 'Average Word Count per Sentence', 'Number of Sentences'])
+        csv_writer.writerows(stats)
     print(f"Statistics written to {output_file}")
+
 
 def main():
     parser = argparse.ArgumentParser(description="Calculate the average word count per sentence for files in a directory.")
@@ -42,6 +41,7 @@ def main():
     args = parser.parse_args()
 
     process_directory(args.input_directory, args.output_file)
+
 
 if __name__ == "__main__":
     main()
