@@ -5,3 +5,4 @@
 5. Regarding Feature of avg. sentence length: We have basically the same number for both authors...?
 5.1 data outliers "roughing_it_1" what to do with data outliers?
 
+6. (similar to question1) Should we increase the Chunk size? (especially in regards to the lexical diversity feature that we want to extract) currently we have 150 sentences
