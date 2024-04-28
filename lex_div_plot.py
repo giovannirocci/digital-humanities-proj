@@ -1,0 +1,40 @@
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+import argparse
+
+
+def plot_avg_sentence_length(input_csv, output_image):
+    # Read the data from the CSV file
+    df = pd.read_csv(input_csv)
+
+    # Use Seaborn to create a bar plot
+    plt.figure(figsize=(10, 8))  # You can adjust the size of the plot here
+    plot = sns.scatterplot(x=df.index, y="Lexical Diversity", data=df)
+
+    plot.set_title('Lexical Diversity per Chunk')  # Add a title
+
+    plt.xlabel('Number of Chunks')
+
+    # Save the plot to a file
+    plt.savefig(output_image)
+
+    # Show the plot
+    plt.show()
+
+
+def main():
+    # Initialize argument parser
+    parser = argparse.ArgumentParser(description="Plot average sentence length from a CSV file.")
+    parser.add_argument("input_csv", type=str, help="The CSV file with the data.")
+    parser.add_argument("output_image", type=str, help="The filename for the output graph image.")
+
+    # Parse the arguments
+    args = parser.parse_args()
+
+    # Generate the plot
+    plot_avg_sentence_length(args.input_csv, args.output_image)
+
+
+if __name__ == "__main__":
+    main()
