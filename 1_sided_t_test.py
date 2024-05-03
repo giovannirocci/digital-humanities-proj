@@ -3,7 +3,7 @@ from scipy import stats
 import argparse
 
 
-def perform_one_sided_t_test(input_csv_1, input_csv_2, metric_name, tail_direction):
+def perform_one_sided_t_test(input_csv_1, input_csv_2, metric_name, tail_direction, output):
     # Load the datasets
     data_1 = pd.read_csv(input_csv_1)
     data_2 = pd.read_csv(input_csv_2)
@@ -20,10 +20,11 @@ def perform_one_sided_t_test(input_csv_1, input_csv_2, metric_name, tail_directi
     # Check if the one-sided test is significant
     significant = p_value_one_tailed < 0.05
 
-    print(f"Results for {metric_name} (one-sided, testing if group 1 is {tail_direction}):")
-    print(f"T-statistic: {t_stat}")
-    print(f"P-value (one-tailed): {p_value_one_tailed}")
-    print(f"Group 1 has significantly {direction} {metric_name} than Group 2: {'Yes' if significant else 'No'}\n")
+    # Write the results to the output file
+    with open(output, 'w', encoding='utf-8') as f:
+        f.write(f"Results for {metric_name} (one-sided, testing if group 1 is {tail_direction}):\n")
+        f.write(f"T-statistic: {t_stat}\n")
+        f.write(f"P-value (one-tailed): {p_value_one_tailed}\n")
 
 
 def main():
@@ -33,10 +34,11 @@ def main():
     parser.add_argument("metric_name", type=str, help="Name of the metric in the CSV files for t-test.")
     parser.add_argument("tail_direction", type=str, choices=['greater', 'less'],
                         help="Direction for one-sided t-test ('greater' if group 1 expected to be higher).")
+    parser.add_argument("output_file", type=str, help="Output txt file for the results")
 
     args = parser.parse_args()
 
-    perform_one_sided_t_test(args.input_csv_1, args.input_csv_2, args.metric_name, args.tail_direction)
+    perform_one_sided_t_test(args.input_csv_1, args.input_csv_2, args.metric_name, args.tail_direction, args.output_file)
 
 
 if __name__ == "__main__":
