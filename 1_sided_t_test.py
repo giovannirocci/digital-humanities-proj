@@ -1,0 +1,43 @@
+import pandas as pd
+from scipy import stats
+import argparse
+
+
+def perform_one_sided_t_test(input_csv_1, input_csv_2, metric_name, tail_direction):
+    # Load the datasets
+    data_1 = pd.read_csv(input_csv_1)
+    data_2 = pd.read_csv(input_csv_2)
+
+    # Calculate the t-test on two independent samples
+    t_stat, p_value_two_tailed = stats.ttest_ind(data_1[metric_name], data_2[metric_name], equal_var=False)
+
+    # Convert two-tailed p-value to one-tailed p-value
+    p_value_one_tailed = p_value_two_tailed / 2 if tail_direction == 'greater' else 1 - (p_value_two_tailed / 2)
+
+    # Determine direction based on the t-statistic
+    direction = 'higher' if t_stat > 0 else 'lower'
+
+    # Check if the one-sided test is significant
+    significant = p_value_one_tailed < 0.05
+
+    print(f"Results for {metric_name} (one-sided, testing if group 1 is {tail_direction}):")
+    print(f"T-statistic: {t_stat}")
+    print(f"P-value (one-tailed): {p_value_one_tailed}")
+    print(f"Group 1 has significantly {direction} {metric_name} than Group 2: {'Yes' if significant else 'No'}\n")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Perform one-sided t-tests on selected metrics.")
+    parser.add_argument("input_csv_1", type=str, help="Input CSV file for group 1.")
+    parser.add_argument("input_csv_2", type=str, help="Input CSV file for group 2.")
+    parser.add_argument("metric_name", type=str, help="Name of the metric in the CSV files for t-test.")
+    parser.add_argument("tail_direction", type=str, choices=['greater', 'less'],
+                        help="Direction for one-sided t-test ('greater' if group 1 expected to be higher).")
+
+    args = parser.parse_args()
+
+    perform_one_sided_t_test(args.input_csv_1, args.input_csv_2, args.metric_name, args.tail_direction)
+
+
+if __name__ == "__main__":
+    main()
