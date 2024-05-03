@@ -1,8 +1,7 @@
 import pandas as pd
 import argparse
 
-
-def calculate_dialogue_features(input_csv, output_csv):
+def calculate_dialogue_features(input_csv, output_interjections_csv, output_pronouns_csv):
     # Load the POS tag data
     df = pd.read_csv(input_csv)
 
@@ -17,23 +16,26 @@ def calculate_dialogue_features(input_csv, output_csv):
     df['Interjection_Freq'] = (df['Interjections'] / df['Total_Words']) * 100
     df['Pronoun_Freq'] = (df['Pronouns'] / df['Total_Words']) * 100
 
-    # Select columns to output
-    output_df = df[['Filename', 'Interjections', 'Interjection_Freq', 'Pronouns', 'Pronoun_Freq']]
+    # Prepare DataFrames for output
+    output_interjections = df[['Filename', 'Interjections', 'Interjection_Freq']]
+    output_pronouns = df[['Filename', 'Pronouns', 'Pronoun_Freq']]
 
-    # Write to new CSV
-    output_df.to_csv(output_csv, index=False)
-    print(f"Output saved to {output_csv}")
-
+    # Write to new CSV files
+    output_interjections.to_csv(output_interjections_csv, index=False)
+    output_pronouns.to_csv(output_pronouns_csv, index=False)
+    print(f"Interjection data saved to {output_interjections_csv}")
+    print(f"Pronoun data saved to {output_pronouns_csv}")
 
 def main():
     parser = argparse.ArgumentParser(description="Calculate dialogue-related POS frequencies.")
     parser.add_argument("input_csv", type=str, help="Input CSV file with POS counts.")
-    parser.add_argument("output_csv", type=str, help="Output CSV file to save the results.")
+    parser.add_argument("output_interjections_csv", type=str, help="Output CSV file for interjection results.")
+    parser.add_argument("output_pronouns_csv", type=str, help="Output CSV file for pronoun results.")
 
     args = parser.parse_args()
 
-    calculate_dialogue_features(args.input_csv, args.output_csv)
-
+    calculate_dialogue_features(args.input_csv, args.output_interjections_csv, args.output_pronouns_csv)
 
 if __name__ == "__main__":
     main()
+

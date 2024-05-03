@@ -3,8 +3,8 @@ from scipy import stats
 import os
 
 # Define the path to the folders containing the CSV files for each author
-path_dickens = "path_to_Dickens_csv_folder"
-path_twain = "path_to_Twain_csv_folder"
+path_dickens = "stats/Dickens/csv"
+path_twain = "stats/Twain/csv"
 
 # List of metrics to test
 metrics = ['D_ADJ_ADV_ratio.csv', 'D_AN_ratio.csv', 'D_avg_sen_len.csv',
