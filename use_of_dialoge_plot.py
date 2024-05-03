@@ -3,7 +3,6 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 import argparse
 
-
 def plot_dialogue_features(input_csv, output_dir):
     # Read the CSV into a DataFrame
     df = pd.read_csv(input_csv)
@@ -17,6 +16,9 @@ def plot_dialogue_features(input_csv, output_dir):
     plt.title('Interjection Frequency across Texts')
     plt.savefig(f"{output_dir}/interjection_freq_plot.png", bbox_inches='tight')
 
+    # Clear the figure to free up memory and avoid any overlap
+    plt.clf()
+
     # Plot for Pronoun Frequency
     plt.figure(figsize=(14, 10))
     sns.barplot(x="Filename", y="Pronoun_Freq", data=df, palette="magma")
@@ -28,7 +30,6 @@ def plot_dialogue_features(input_csv, output_dir):
 
     plt.close('all')  # Close all the figures to free memory
 
-
 def main():
     parser = argparse.ArgumentParser(description="Plot dialogue feature frequencies from a CSV file.")
     parser.add_argument("input_csv", type=str, help="The CSV file containing dialogue feature frequency data.")
@@ -37,7 +38,6 @@ def main():
     args = parser.parse_args()
 
     plot_dialogue_features(args.input_csv, args.output_dir)
-
 
 if __name__ == "__main__":
     main()
