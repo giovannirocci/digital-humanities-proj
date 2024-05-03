@@ -2,27 +2,51 @@ import pandas as pd
 from scipy import stats
 import os
 
-# Define the path to the folders containing the CSV files for each author
+
 path_dickens = "stats/Dickens/csv"
 path_twain = "stats/Twain/csv"
 
 # List of metrics to test
-metrics = ['D_ADJ_ADV_ratio.csv', 'D_AN_ratio.csv', 'D_avg_sen_len.csv',
-           'D_lex_div.csv', 'D_NV_ratio.csv', 'D_use_of_dialoge.csv']
+metrics = ['ADJ_ADV_ratio.csv', 'AN_ratio.csv', 'avg_sen_len.csv',
+           'lex_div.csv', 'NV_ratio.csv', 'interj.csv', 'pronouns.csv', 'tf_idf.csv',]
+
+out = "2_sided_report.txt"
+
 
 # Function to perform t-test
 def perform_t_tests(metric):
+    res = []
     # Load the datasets
-    data_dickens = pd.read_csv(os.path.join(path_dickens, metric))
-    data_twain = pd.read_csv(os.path.join(path_twain, metric.replace("D_", "T_")))  # assuming Twain's metrics start with 'T_'
+    data_dickens = pd.read_csv(os.path.join(path_dickens, "D_" + metric))
+    data_twain = pd.read_csv(os.path.join(path_twain, "T_" + metric))
 
+    res.append(f"H0: there is no significant difference between Dickens' and Twain's {metric.rstrip('.csv')}")
+    res.append(f"H1: there is a significant difference between Dickens' and Twain's {metric.rstrip('.csv')}")
+
+    alpha = 0.05
     # Calculate the t-test on TWO RELATED samples of scores
-    t_stat, p_value = stats.ttest_ind(data_dickens.iloc[:, 1], data_twain.iloc[:, 1])  # assuming the relevant metric is in the second column
+    t_stat, p_value = stats.ttest_ind(data_dickens.iloc[:, 1], data_twain.iloc[:, 1])
 
-    print(f"Results for {metric}:")
-    print(f"T-statistic: {t_stat}")
-    print(f"P-value: {p_value}\n")
+    res.append(f"Results for {metric}:")
+    res.append(f"T-statistic: {t_stat}")
+    res.append(f"P-value: {p_value}")
+    if p_value <= alpha:
+        res.append("Reject H0: There is a significant difference between the samples.")
+    else:
+        res.append("Fail to reject H0: There is no significant difference between the samples.")
+    res.append("-"*50)
 
+    return res
+
+
+results_nested = []
 # Run t-tests for each metric
 for metric in metrics:
-    perform_t_tests(metric)
+    partial = perform_t_tests(metric)
+    results_nested.append(partial)
+
+result_flat = [x for xs in results_nested for x in xs]
+
+with open(out, 'w', encoding='utf-8') as f:
+    for elem in result_flat:
+        f.write(elem + "\n")
