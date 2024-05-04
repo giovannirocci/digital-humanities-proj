@@ -11,11 +11,13 @@ def perform_one_sided_t_test(input_csv_1, input_csv_2, metric_name, tail_directi
     # Calculate the t-test on two independent samples
     t_stat, p_value_two_tailed = stats.ttest_ind(data_1[metric_name], data_2[metric_name], equal_var=False)
 
-    # Convert two-tailed p-value to one-tailed p-value
-    p_value_one_tailed = p_value_two_tailed / 2 if tail_direction == 'greater' else 1 - (p_value_two_tailed / 2)
-
-    # Determine direction based on the t-statistic
-    direction = 'higher' if t_stat > 0 else 'lower'
+    # Determine the one-tailed p-value
+    if tail_direction == 'greater':
+        p_value_one_tailed = p_value_two_tailed / 2 if t_stat > 0 else 1 - p_value_two_tailed / 2
+        direction = 'higher'
+    else:
+        p_value_one_tailed = p_value_two_tailed / 2 if t_stat < 0 else 1 - p_value_two_tailed / 2
+        direction = 'lower'
 
     # Check if the one-sided test is significant
     significant = p_value_one_tailed < 0.05
@@ -26,7 +28,6 @@ def perform_one_sided_t_test(input_csv_1, input_csv_2, metric_name, tail_directi
         f.write(f"T-statistic: {t_stat}\n")
         f.write(f"P-value (one-tailed): {p_value_one_tailed}\n")
         f.write(f"Group 1 has significantly {direction} {metric_name} than Group 2: {'Yes' if significant else 'No'}\n")
-
 
 def main():
     parser = argparse.ArgumentParser(description="Perform one-sided t-tests on selected metrics.")
