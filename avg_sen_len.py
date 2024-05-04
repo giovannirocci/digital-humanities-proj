@@ -23,12 +23,12 @@ def process_directory(directory_path, output_file):
         if os.path.isfile(file_path):
             counter += 1
             avg_word_count, num_lines = calculate_average_sentence_length(file_path)
-            stats.append((f"{directory_path.split('/')[1]} {counter}", avg_word_count, num_lines))
+            stats.append((f"{directory_path.split('/')[1]} {counter}", avg_word_count))
 
     # Write stats to the output CSV file
     with open(output_file, 'w', newline='', encoding='utf-8') as out_file:
         csv_writer = csv.writer(out_file)
-        csv_writer.writerow(['Chunk', 'Average Word Count per Sentence', 'Number of Sentences'])
+        csv_writer.writerow(['Chunk', 'Average Word Count per Sentence'])
         csv_writer.writerows(stats)
     print(f"Statistics written to {output_file}")
 

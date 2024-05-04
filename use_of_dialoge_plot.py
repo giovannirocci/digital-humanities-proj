@@ -1,5 +1,4 @@
 import pandas as pd
-import seaborn as sns
 import matplotlib.pyplot as plt
 import argparse
 
@@ -10,9 +9,8 @@ def plot_dialogue_features(input_interjections_csv, input_pronouns_csv, output_d
 
     # Plot for Interjection Frequency
     plt.figure(figsize=(14, 10))
-    sns.barplot(x="Filename", y="Interjection_Freq", data=df_interjections, palette="viridis")
-    plt.xticks(rotation=90)
-    plt.xlabel('File')
+    plt.bar(df_interjections.index, df_interjections['Interjection_Freq'], color='skyblue')
+    plt.xlabel('Chunks of Text')
     plt.ylabel('Interjection Frequency')
     plt.title('Interjection Frequency across Texts')
     plt.savefig(f"{output_dir}/interjection_freq_plot.png", bbox_inches='tight')
@@ -20,9 +18,9 @@ def plot_dialogue_features(input_interjections_csv, input_pronouns_csv, output_d
 
     # Plot for Pronoun Frequency
     plt.figure(figsize=(14, 10))
-    sns.barplot(x="Filename", y="Pronoun_Freq", data=df_pronouns, palette="magma")
+    plt.bar(df_pronouns.index, df_pronouns['Pronoun_Freq'], color='lightcoral')
     plt.xticks(rotation=90)
-    plt.xlabel('File')
+    plt.xlabel('Chunks of Text')
     plt.ylabel('Pronoun Frequency')
     plt.title('Pronoun Frequency across Texts')
     plt.savefig(f"{output_dir}/pronoun_freq_plot.png", bbox_inches='tight')

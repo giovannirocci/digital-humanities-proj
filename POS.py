@@ -6,10 +6,6 @@ import csv
 import argparse
 import os
 
-# Ensure the necessary NLTK models are downloaded
-nltk.download('punkt')
-nltk.download('averaged_perceptron_tagger')
-
 
 def get_pos_tag_frequencies(text):
     tokens = word_tokenize(text)

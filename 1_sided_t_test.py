@@ -25,6 +25,7 @@ def perform_one_sided_t_test(input_csv_1, input_csv_2, metric_name, tail_directi
         f.write(f"Results for {metric_name} (one-sided, testing if group 1 is {tail_direction}):\n")
         f.write(f"T-statistic: {t_stat}\n")
         f.write(f"P-value (one-tailed): {p_value_one_tailed}\n")
+        f.write(f"Group 1 has significantly {direction} {metric_name} than Group 2: {'Yes' if significant else 'No'}\n")
 
 
 def main():

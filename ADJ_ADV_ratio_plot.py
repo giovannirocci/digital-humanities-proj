@@ -1,5 +1,4 @@
 import pandas as pd
-import seaborn as sns
 import matplotlib.pyplot as plt
 import argparse
 
@@ -8,21 +7,16 @@ def plot_adj_adv_ratio(input_csv, output_image):
     # Read the CSV into a DataFrame
     df = pd.read_csv(input_csv)
 
-    # Create the plot using seaborn
-    sns.set_theme(style="whitegrid")
-    plt.figure(figsize=(14, 10))
-    sns.barplot(x="Filename", y="Adj_Adv_Ratio", data=df, palette="coolwarm")
-
-    # Rotate x-labels for better readability
-    plt.xticks(rotation=90)
-
-    # Add labels and title
-    plt.xlabel('File')
+    plt.figure(figsize=(10, 6))
+    plt.bar(df.index, df['Adj_Adv_Ratio'], color='green')
+    plt.xticks(rotation=90)  # Rotate the x labels to show them more clearly
+    plt.xlabel('Chunks of Text')
     plt.ylabel('Adjective-Adverb Ratio')
-    plt.title('Adjective-Adverb Ratio across Texts')
+    plt.title('Adjective to Adverb Ratios Across Different Texts')
+    plt.tight_layout()  # Adjust the layout to fit everything nicely
 
-    # Save the plot
-    plt.savefig(output_image, bbox_inches='tight')
+    # Save the plot to the specified output path
+    plt.savefig(output_image)
     plt.close()  # Close the figure to free memory
 
 

@@ -9,7 +9,7 @@ def plot_an_ratio(input_csv, output_path):
 
     # Plot the data
     plt.figure(figsize=(10, 6))
-    plt.bar(df['Filename'], df['AN_ratio'], color='skyblue')
+    plt.bar(df.index, df['AN_ratio'], color='skyblue')
     plt.xticks(rotation=90)  # Rotate the x labels to show them more clearly
     plt.xlabel('File')
     plt.ylabel('Adjective-Noun Ratio')
