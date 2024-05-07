@@ -11,7 +11,7 @@ def plot_an_ratio(input_csv, output_path):
     plt.figure(figsize=(10, 6))
     plt.bar(df.index, df['AN_ratio'], color='skyblue')
     plt.xticks(rotation=90)  # Rotate the x labels to show them more clearly
-    plt.xlabel('File')
+    plt.xlabel('Chunks of Texts')
     plt.ylabel('Adjective-Noun Ratio')
     plt.title('Adjective to Noun Ratios Across Different Texts')
     plt.tight_layout()  # Adjust the layout to fit everything nicely

@@ -1,0 +1,4 @@
+asterisks for significant values
+using punctuation as metrics
+POS bigrams trigrams
+TF-IDF on POS tags instead of content words
