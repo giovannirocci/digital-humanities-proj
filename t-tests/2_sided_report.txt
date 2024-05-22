@@ -1,0 +1,56 @@
+H0: there is no significant difference between Dickens' and Twain's ADJ_ADV_ratio
+H1: there is a significant difference between Dickens' and Twain's ADJ_ADV_ratio
+Results for ADJ_ADV_ratio.csv:
+T-statistic: -1.7771698046068984
+P-value: 0.07646693588606365
+Fail to reject H0: There is no significant difference between the samples.
+--------------------------------------------------
+H0: there is no significant difference between Dickens' and Twain's AN_ratio
+H1: there is a significant difference between Dickens' and Twain's AN_ratio
+Results for AN_ratio.csv:
+T-statistic: -6.039077597660224
+P-value: 4.198511399316753e-09
+Reject H0: There is a significant difference between the samples.
+--------------------------------------------------
+H0: there is no significant difference between Dickens' and Twain's avg_sen_len
+H1: there is a significant difference between Dickens' and Twain's avg_sen_len
+Results for avg_sen_len.csv:
+T-statistic: 0.13029660214223435
+P-value: 0.8964116404926346
+Fail to reject H0: There is no significant difference between the samples.
+--------------------------------------------------
+H0: there is no significant difference between Dickens' and Twain's lex_di
+H1: there is a significant difference between Dickens' and Twain's lex_di
+Results for lex_div.csv:
+T-statistic: -5.155005940688119
+P-value: 4.392424222010963e-07
+Reject H0: There is a significant difference between the samples.
+--------------------------------------------------
+H0: there is no significant difference between Dickens' and Twain's NV_ratio
+H1: there is a significant difference between Dickens' and Twain's NV_ratio
+Results for NV_ratio.csv:
+T-statistic: 2.0567328508800156
+P-value: 0.04050250562746375
+Reject H0: There is a significant difference between the samples.
+--------------------------------------------------
+H0: there is no significant difference between Dickens' and Twain's interj
+H1: there is a significant difference between Dickens' and Twain's interj
+Results for interj.csv:
+T-statistic: 3.1057875240334987
+P-value: 0.0020632969539836443
+Reject H0: There is a significant difference between the samples.
+--------------------------------------------------
+H0: there is no significant difference between Dickens' and Twain's pronoun
+H1: there is a significant difference between Dickens' and Twain's pronoun
+Results for pronouns.csv:
+T-statistic: 8.877579404287399
+P-value: 4.5456446782215513e-17
+Reject H0: There is a significant difference between the samples.
+--------------------------------------------------
+H0: there is no significant difference between Dickens' and Twain's tf_idf
+H1: there is a significant difference between Dickens' and Twain's tf_idf
+Results for tf_idf.csv:
+T-statistic: 5.015123005569129
+P-value: 5.322607061580668e-07
+Reject H0: There is a significant difference between the samples.
+--------------------------------------------------

@@ -1,0 +1,4 @@
+Results for AN_ratio (one-sided, testing if group 1 is less):
+T-statistic: -6.045693781863952
+P-value (one-tailed): 2.0771997617034358e-09
+Group 1 has significantly lower AN_ratio than Group 2: Yes

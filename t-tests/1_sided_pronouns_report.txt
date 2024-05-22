@@ -1,0 +1,4 @@
+Results for Pronoun_Freq (one-sided, testing if group 1 is greater):
+T-statistic: 9.951277601590121
+P-value (one-tailed): 9.679917380144801e-21
+Group 1 has significantly higher Pronoun_Freq than Group 2: Yes
