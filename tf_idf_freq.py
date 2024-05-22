@@ -7,7 +7,8 @@ import spacy
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Calculate TF-IDF scores for words in a corpus and aggregate the scores.")
+    parser = argparse.ArgumentParser(description="Calculate TF-IDF scores for words in a corpus and aggregate the "
+                                                 "scores.")
     parser.add_argument("--input_directory", "-i", type=str, help="Path to directory containing text files")
     parser.add_argument("--output", "-o", type=str, help="Output filepath in csv format")
     return parser.parse_args()
