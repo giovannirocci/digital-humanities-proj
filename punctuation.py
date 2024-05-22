@@ -6,8 +6,8 @@ import argparse
 
 # Define the punctuation marks to count
 punctuation_marks = ['?', '!', '"', '\'', ',']
-# Define the headers for the CSV file
-headers = ['Question Mark', 'Exclamation Mark', 'Double Quote', 'Single Quote', 'Comma']
+# Define the corresponding file names
+file_names = ['questionmark', 'exclamationmark', 'doublequote', 'singlequote', 'comma']
 
 def count_punctuation(text):
     # Replace all types of apostrophes with a standard apostrophe
@@ -19,20 +19,20 @@ def count_punctuation(text):
 
 # Create a parser object
 parser = argparse.ArgumentParser(description='Calculate punctuation frequencies in text files.')
-# Add arguments for the directory and the output file
-parser.add_argument('directory', type=str, help='The directory with the text files.')
-parser.add_argument('output_file', type=str, help='The output CSV file.')
+# Add arguments for the input directory and the output directory
+parser.add_argument('input_directory', type=str, help='The directory with the text files.')
+parser.add_argument('output_directory', type=str, help='The directory to save the output CSV files.')
 # Parse the arguments
 args = parser.parse_args()
 
-# Get a list of all text files in the directory
-text_files = [f for f in os.listdir(args.directory) if f.endswith('.txt')]
+# Get a list of all text files in the input directory
+text_files = [f for f in os.listdir(args.input_directory) if f.endswith('.txt')]
 
 # Prepare the results
 results = []
 
 for text_file in text_files:
-    with open(os.path.join(args.directory, text_file), 'r') as file:
+    with open(os.path.join(args.input_directory, text_file), 'r') as file:
         # Read the content of the file
         content = file.read()
         # Count the punctuation marks
@@ -44,11 +44,12 @@ for text_file in text_files:
         # Add the results to the list
         results.append((text_file, punctuation_frequencies))
 
-# Write the results to a CSV file
-with open(args.output_file, 'w', newline='') as file:
-    writer = csv.writer(file)
-    # Write the header
-    writer.writerow(['file'] + headers)
-    # Write the data
-    for text_file, punctuation_frequencies in results:
-        writer.writerow([text_file] + [punctuation_frequencies.get(mark, 0) for mark in punctuation_marks])
+# Write the results to a CSV file for each punctuation mark in the output directory
+for mark, file_name in zip(punctuation_marks, file_names):
+    with open(os.path.join(args.output_directory, f'{file_name}.csv'), 'w', newline='') as file:
+        writer = csv.writer(file)
+        # Write the header
+        writer.writerow(['Filename', mark])
+        # Write the data
+        for text_file, punctuation_frequencies in results:
+            writer.writerow([text_file, punctuation_frequencies.get(mark, 0)])
