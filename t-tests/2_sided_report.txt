@@ -47,10 +47,38 @@ T-statistic: 8.877579404287399
 P-value: 4.5456446782215513e-17
 Reject H0: There is a significant difference between the samples.
 --------------------------------------------------
-H0: there is no significant difference between Dickens' and Twain's tf_idf
-H1: there is a significant difference between Dickens' and Twain's tf_idf
-Results for tf_idf.csv:
-T-statistic: 5.015123005569129
-P-value: 5.322607061580668e-07
+H0: there is no significant difference between Dickens' and Twain's comma
+H1: there is a significant difference between Dickens' and Twain's comma
+Results for comma.csv:
+T-statistic: 32.95989306648605
+P-value: 4.0956182407566758e-106
+Reject H0: There is a significant difference between the samples.
+--------------------------------------------------
+H0: there is no significant difference between Dickens' and Twain's exclamationmark
+H1: there is a significant difference between Dickens' and Twain's exclamationmark
+Results for exclamationmark.csv:
+T-statistic: 4.628936114963341
+P-value: 5.302520475082584e-06
+Reject H0: There is a significant difference between the samples.
+--------------------------------------------------
+H0: there is no significant difference between Dickens' and Twain's questionmark
+H1: there is a significant difference between Dickens' and Twain's questionmark
+Results for questionmark.csv:
+T-statistic: 10.37249584547859
+P-value: 5.472114380717107e-22
+Reject H0: There is a significant difference between the samples.
+--------------------------------------------------
+H0: there is no significant difference between Dickens' and Twain's doublequote
+H1: there is a significant difference between Dickens' and Twain's doublequote
+Results for doublequote.csv:
+T-statistic: 6.856401027834908
+P-value: 3.516350517220718e-11
+Reject H0: There is a significant difference between the samples.
+--------------------------------------------------
+H0: there is no significant difference between Dickens' and Twain's singlequote
+H1: there is a significant difference between Dickens' and Twain's singlequote
+Results for singlequote.csv:
+T-statistic: 6.728538680566006
+P-value: 7.649070593918889e-11
 Reject H0: There is a significant difference between the samples.
 --------------------------------------------------

@@ -8,7 +8,8 @@ path_twain = "stats/Twain/csv"
 
 # List of metrics to test
 metrics = ['ADJ_ADV_ratio.csv', 'AN_ratio.csv', 'avg_sen_len.csv',
-           'lex_div.csv', 'NV_ratio.csv', 'interj.csv', 'pronouns.csv', 'tf_idf.csv',]
+           'lex_div.csv', 'NV_ratio.csv', 'interj.csv', 'pronouns.csv', 'comma.csv', 'exclamationmark.csv',
+           'questionmark.csv', 'doublequote.csv', 'singlequote.csv']
 
 out = "2_sided_report.txt"
 
