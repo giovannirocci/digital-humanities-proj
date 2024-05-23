@@ -13,18 +13,16 @@ def calculate_lexical_diversity(file_path):
 
 def process_files(directory_path, output_csv):
     # Header for CSV file
-    header = ['Chunk', 'Lexical Diversity']
+    header = ['Filename', 'Lexical Diversity']
 
     # Data container for CSV
     diversity_data = []
 
-    count = 0
     for filename in os.listdir(directory_path):
         if filename.endswith(".txt"):  # Filter for text files
-            count += 1
             file_path = os.path.join(directory_path, filename)
             diversity = calculate_lexical_diversity(file_path)
-            diversity_data.append([f"{directory_path.split('/')[1]} {count}", diversity])
+            diversity_data.append([filename, diversity])
 
     # Write diversity data to CSV
     with open(output_csv, 'w', newline='', encoding='utf-8') as csvfile:

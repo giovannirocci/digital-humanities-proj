@@ -16,19 +16,17 @@ def calculate_average_sentence_length(file_path):
 def process_directory(directory_path, output_file):
     stats = []
 
-    counter = 0
     # Process each file in the directory
     for filename in os.listdir(directory_path):
         file_path = os.path.join(directory_path, filename)
         if os.path.isfile(file_path):
-            counter += 1
             avg_word_count, num_lines = calculate_average_sentence_length(file_path)
-            stats.append((f"{directory_path.split('/')[1]} {counter}", avg_word_count))
+            stats.append((filename, avg_word_count))
 
     # Write stats to the output CSV file
     with open(output_file, 'w', newline='', encoding='utf-8') as out_file:
         csv_writer = csv.writer(out_file)
-        csv_writer.writerow(['Chunk', 'Average Word Count per Sentence'])
+        csv_writer.writerow(['Filename', 'Average Word Count per Sentence'])
         csv_writer.writerows(stats)
     print(f"Statistics written to {output_file}")
 

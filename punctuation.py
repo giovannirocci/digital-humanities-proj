@@ -6,6 +6,7 @@ import argparse
 
 # Define the punctuation marks to count
 punctuation_marks = ['?', '!', '"', '\'', ',']
+
 # Define the corresponding file names
 file_names = ['questionmark', 'exclamationmark', 'doublequote', 'singlequote', 'comma']
 
@@ -46,10 +47,10 @@ for text_file in text_files:
 
 # Write the results to a CSV file for each punctuation mark in the output directory
 for mark, file_name in zip(punctuation_marks, file_names):
-    with open(os.path.join(args.output_directory, f'{file_name}.csv'), 'w', newline='') as file:
+    with open(os.path.join(args.output_directory, f'{args.input_directory[11]}_{file_name}.csv'), 'w', newline='') as file:
         writer = csv.writer(file)
         # Write the header
-        writer.writerow(['Filename', mark])
+        writer.writerow(['Filename', f'Freq of {mark}'])
         # Write the data
         for text_file, punctuation_frequencies in results:
             writer.writerow([text_file, punctuation_frequencies.get(mark, 0)])
