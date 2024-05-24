@@ -21,7 +21,7 @@ def merge_csv_files(directory):
 
     if "Dickens" in directory:
         merged_df["Author"] = "Dickens"
-    else:
+    elif "Twain" in directory:
         merged_df["Author"] = "Twain"
 
     return merged_df
@@ -30,15 +30,18 @@ def merge_csv_files(directory):
 def main():
     parser = argparse.ArgumentParser(description="Merge CSV files from given directories.")
     parser.add_argument("-d1", "--directory1", type=str, help="The first directory containing CSV files.")
-    parser.add_argument("-d2", "--directory2", type=str, help="The second directory containing CSV files.")
+    parser.add_argument("-d2", "--directory2", required= False, type=str, help="The second directory containing CSV files.")
     parser.add_argument("-o", "--output_file", type=str, help="The file to write the merged CSV.")
-
+    parser.add_argument("-test",required= False, type= bool, help="Test the function with only one directory.")
     args = parser.parse_args()
 
     df_1 = merge_csv_files(args.directory1)
-    df_2 = merge_csv_files(args.directory2)
+    if not args.test:
+        df_2 = merge_csv_files(args.directory2)
+        final_df = pd.concat([df_1, df_2], axis=0, ignore_index=True)
+    else:
+        final_df = df_1
 
-    final_df = pd.concat([df_1, df_2], axis=0, ignore_index=True)
     final_df.to_csv(args.output_file, index=False)
 
 
