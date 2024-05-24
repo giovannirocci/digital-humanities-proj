@@ -1,0 +1,4 @@
+Results for Freq of ! (one-sided, testing if group 1 is greater):
+T-statistic: 4.628950622410573
+P-value (one-tailed): 2.651212333641393e-06
+Group 1 has significantly higher Freq of ! than Group 2: Yes

@@ -1,0 +1,4 @@
+Results for Freq of ? (one-sided, testing if group 1 is greater):
+T-statistic: 10.385538388499047
+P-value (one-tailed): 3.114869631686726e-22
+Group 1 has significantly higher Freq of ? than Group 2: Yes

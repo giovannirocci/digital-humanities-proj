@@ -1,0 +1,4 @@
+Results for Freq of ' (one-sided, testing if group 1 is greater):
+T-statistic: 6.702857261444674
+P-value (one-tailed): 7.626971849446294e-11
+Group 1 has significantly higher Freq of ' than Group 2: Yes
