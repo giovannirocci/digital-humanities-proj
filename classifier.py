@@ -29,7 +29,9 @@ print(f'Validation accuracy: {clf.score(X_val, y_val)}')
 # Load the test data
 test_df = pd.read_csv('test_data/test_stats.csv')
 filenames = test_df['Filename']
+actual_authors = test_df['Actual Author']
 test_df = test_df.drop('Filename', axis=1)
+test_df = test_df.drop('Actual Author', axis=1)
 
 # Preprocess the test data
 X_test = scaler.transform(test_df)
@@ -39,5 +41,5 @@ predictions = clf.predict(X_test)
 
 # Save the predictions to a CSV file, including the header
 pred_df = pd.DataFrame(predictions, columns=['Author'])
-final = pd.concat([filenames, test_df, pred_df], axis=1, ignore_index=True)
-final.to_csv('predictions.csv', index=False, header=df.columns.append(pd.Index(['Predicted Author'])))
+final = pd.concat([filenames, test_df, pred_df, actual_authors], axis=1, ignore_index=True)
+final.to_csv('predictions.csv', index=False, header=df.columns.append(pd.Index(['Predicted Author', 'Actual Author'])))
