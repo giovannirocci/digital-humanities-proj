@@ -42,6 +42,7 @@ def main():
     else:
         final_df = df_1
 
+    final_df = final_df.drop(columns=["Interjections", "Total Nouns", "Total Verbs", "Pronouns"])
     final_df.to_csv(args.output_file, index=False)
 
 
