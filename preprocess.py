@@ -57,8 +57,6 @@ def main():
 
     parser.add_argument('-i', '--input', type=str, help='Path to the raw data', required=True)
     parser.add_argument('-o', '--output', type=str, help='Path to the preprocessed data', required=True)
-    parser.add_argument('-l', '--lowercase', action='store_true', help='Convert text to lowercase')
-    parser.add_argument('-rs', '--remove_stopwords', action='store_true', help='Remove stopwords')
     parser.add_argument('-s', '--sentences_number', type=int, help='Number of sentences for each chunk', required=True)
 
     args = parser.parse_args()
