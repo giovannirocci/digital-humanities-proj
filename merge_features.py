@@ -64,7 +64,8 @@ def main():
         final_df["Actual Author"] = final_df["Filename"].apply(get_author_from_filename)
 
     # Drop unnecessary columns
-    final_df = final_df.drop(columns=["Interjections", "Total Nouns", "Total Verbs", "Pronouns"])
+    final_df = final_df.drop(columns=["Interjections", "Total Nouns", "Total Verbs", "Pronouns", "Freq of '", "Freq "
+                                                                                                              "of \""])
     # Write the merged DataFrame to a CSV file
     final_df.to_csv(args.output_file, index=False)
 

@@ -1,8 +1,0 @@
-1. Splitting of data good as it is? (last chunk of each book what to do? Delete? Treat it as the others?)
-2. Problem with sentence tokenization for expressions such as "Mr." or "Mrs.". Just ignore it? What to do?
-3. Noisy data at beginning of books (Chapters, Authors notes, ...). What to do?
-4. Ask about our timeline until the presentation, is it ok? Should we do more?
-5. Regarding Feature of avg. sentence length: We have basically the same number for both authors...?
-5.1 data outliers "roughing_it_1" what to do with data outliers?
-
-6. (similar to question1) Should we increase the Chunk size? (especially in regards to the lexical diversity feature that we want to extract) currently we have 150 sentences
