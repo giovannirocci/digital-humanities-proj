@@ -1,4 +1,4 @@
-# create a plotting script that will plot the puncta data
+"""Script to plot the frequency of each punctuation mark from the CSV files in the input directory."""
 import pandas as pd
 import matplotlib.pyplot as plt
 import os

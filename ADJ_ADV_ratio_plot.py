@@ -1,3 +1,4 @@
+"""Script to plot the adjective-adverb ratio per chunk from adjective-adverb ratio CSV file."""
 import pandas as pd
 import matplotlib.pyplot as plt
 import argparse
@@ -7,6 +8,7 @@ def plot_adj_adv_ratio(input_csv, output_image):
     # Read the CSV into a DataFrame
     df = pd.read_csv(input_csv)
 
+    # Plot the data on a bar plot
     plt.figure(figsize=(10, 6))
     plt.bar(df.index, df['Adj_Adv_Ratio'], color='green')
     plt.xticks(rotation=90)  # Rotate the x labels to show them more clearly
@@ -17,10 +19,11 @@ def plot_adj_adv_ratio(input_csv, output_image):
 
     # Save the plot to the specified output path
     plt.savefig(output_image)
-    plt.close()  # Close the figure to free memory
+    plt.close()
 
 
 def main():
+    # Parse command-line arguments
     parser = argparse.ArgumentParser(description="Plot Adjective/Adverb ratio from a CSV file.")
     parser.add_argument("input_csv", type=str, help="The CSV file containing Adjective/Adverb ratio data.")
     parser.add_argument("output_image", type=str, help="The output path for the image file.")

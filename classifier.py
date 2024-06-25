@@ -8,11 +8,12 @@ df = pd.read_csv('stats.csv')
 
 # Preprocess the data
 y = df['Author']
+# Drop non-numeric columns
 df = df.drop('Author', axis=1)
 X = df.drop('Filename', axis=1)
 
 
-# Scale the features
+# Scale the features through z-score normalization
 scaler = StandardScaler()
 X = scaler.fit_transform(X)
 
@@ -30,6 +31,7 @@ print(f'Validation accuracy: {clf.score(X_val, y_val)}')
 test_df = pd.read_csv('test_data/test_stats.csv')
 filenames = test_df['Filename']
 actual_authors = test_df['Actual Author']
+# Drop non-numeric columns
 test_df = test_df.drop('Filename', axis=1)
 test_df = test_df.drop('Actual Author', axis=1)
 

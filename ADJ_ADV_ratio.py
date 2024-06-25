@@ -1,9 +1,10 @@
+"""Script to calculate the ratio of adjectives to adverbs from a CSV file containing POS tag counts."""
 import pandas as pd
 import argparse
-import os
 
 
 def calculate_adj_adv_ratio(input_csv, output_csv):
+    # Load the POS tag data into a DataFrame
     df = pd.read_csv(input_csv)
 
     # Calculate the sum of adjectives and adverbs
@@ -23,6 +24,7 @@ def calculate_adj_adv_ratio(input_csv, output_csv):
 
 
 def main():
+    # Parse command-line arguments
     parser = argparse.ArgumentParser(description="Calculate the ratio of adjectives to adverbs in a CSV file.")
     parser.add_argument("input_csv", type=str, help="The CSV file with POS tag counts.")
     parser.add_argument("output_csv", type=str, help="The CSV file to save the adjective to adverb ratios.")

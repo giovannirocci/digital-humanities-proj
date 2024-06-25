@@ -1,6 +1,6 @@
+"""Script to calculate the frequency of punctuation marks in cleaned text files in a directory."""
 import csv
 import collections
-import string
 import os
 import argparse
 
@@ -10,6 +10,7 @@ punctuation_marks = ['?', '!', '"', '\'', ',']
 # Define the corresponding file names
 file_names = ['questionmark', 'exclamationmark', 'doublequote', 'singlequote', 'comma']
 
+
 def count_punctuation(text):
     # Replace all types of apostrophes with a standard apostrophe
     text = text.replace("“", '"').replace("‘", "'").replace("”", '"').replace("’", "'")
@@ -17,6 +18,7 @@ def count_punctuation(text):
     counter = collections.Counter(text)
     # Return a dictionary with the frequency of each punctuation mark
     return {mark: counter[mark] for mark in punctuation_marks}
+
 
 # Create a parser object
 parser = argparse.ArgumentParser(description='Calculate punctuation frequencies in text files.')
@@ -47,7 +49,8 @@ for text_file in text_files:
 
 # Write the results to a CSV file for each punctuation mark in the output directory
 for mark, file_name in zip(punctuation_marks, file_names):
-    with open(os.path.join(args.output_directory, f'{args.input_directory[11]}_{file_name}.csv'), 'w', newline='') as file:
+    with open(os.path.join(args.output_directory, f'{args.input_directory[11]}_{file_name}.csv'), 'w',
+              newline='') as file:
         writer = csv.writer(file)
         # Write the header
         writer.writerow(['Filename', f'Freq of {mark}'])

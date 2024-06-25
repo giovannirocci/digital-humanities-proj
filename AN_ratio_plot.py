@@ -1,3 +1,4 @@
+"""Script to plot the Adjective-Noun Ratio per chunk from adjective-noun ratio CSV file."""
 import pandas as pd
 import matplotlib.pyplot as plt
 import argparse
@@ -7,7 +8,7 @@ def plot_an_ratio(input_csv, output_path):
     # Load the data into a pandas DataFrame
     df = pd.read_csv(input_csv)
 
-    # Plot the data
+    # Plot the data on a bar plot
     plt.figure(figsize=(10, 6))
     plt.bar(df.index, df['AN_ratio'], color='skyblue')
     plt.xticks(rotation=90)  # Rotate the x labels to show them more clearly

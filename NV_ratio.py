@@ -1,9 +1,9 @@
+"""Script to calculate the Noun-Verb ratio from a CSV file containing POS tag counts."""
 import pandas as pd
 import argparse
 
+
 def calculate_nv_ratios(input_csv, output_csv):
-
-
     # Read the POS tag counts from the CSV
     df = pd.read_csv(input_csv)
 
@@ -13,7 +13,7 @@ def calculate_nv_ratios(input_csv, output_csv):
 
     # Check for the necessary columns and calculate the NV ratio
     if all(tag in df.columns for tag in noun_tags + verb_tags):
-        # Summing up the counts of all noun and verb tags
+        # Sum up the counts of all noun and verb tags
         df['Total Nouns'] = df[noun_tags].sum(axis=1)
         df['Total Verbs'] = df[verb_tags].sum(axis=1)
 
@@ -30,6 +30,7 @@ def calculate_nv_ratios(input_csv, output_csv):
 
 
 def main():
+    # Parse command-line arguments
     parser = argparse.ArgumentParser(description="Calculate NV ratios from a CSV file of POS tag counts.")
     parser.add_argument("input_csv", type=str, help="Input CSV file with POS tag counts.")
     parser.add_argument("output_csv", type=str, help="Output CSV file to save NV ratios.")
