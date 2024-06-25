@@ -8,6 +8,8 @@ def plot_adj_adv_ratio(input_csv, output_image):
     # Read the CSV into a DataFrame
     df = pd.read_csv(input_csv)
 
+    y_min, y_max = 0, 2.00
+
     # Plot the data on a bar plot
     plt.figure(figsize=(10, 6))
     plt.bar(df.index, df['Adj_Adv_Ratio'], color='green')
@@ -15,6 +17,7 @@ def plot_adj_adv_ratio(input_csv, output_image):
     plt.xlabel('Chunks of Text')
     plt.ylabel('Adjective-Adverb Ratio')
     plt.title('Adjective to Adverb Ratios Across Different Texts')
+    plt.ylim(y_min, y_max)  # Set the y-axis limits
     plt.tight_layout()  # Adjust the layout to fit everything nicely
 
     # Save the plot to the specified output path

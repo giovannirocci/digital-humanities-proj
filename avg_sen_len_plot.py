@@ -9,6 +9,8 @@ def plot_avg_sentence_length(input_csv, output_image):
     # Read the data from the CSV file
     df = pd.read_csv(input_csv)
 
+    y_min, y_max = 0, 35
+
     # Use Seaborn to create a scatter plot
     plt.figure(figsize=(10, 8))
     plot = sns.scatterplot(x=df.index, y="Average Word Count per Sentence", data=df)
@@ -16,6 +18,9 @@ def plot_avg_sentence_length(input_csv, output_image):
     plot.set_title('Average Sentence Length per Chunk')  # Add a title
     plt.tight_layout()  # Fit the plot neatly
     plt.xlabel('Number of Chunks')
+
+    # Set the y-axis limits
+    plt.ylim(y_min, y_max)
 
     # Save the plot to a file
     plt.savefig(output_image)

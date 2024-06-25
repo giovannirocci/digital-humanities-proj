@@ -8,6 +8,8 @@ def plot_nv_ratio(input_csv, output_image):
     # Read the CSV into a DataFrame
     df = pd.read_csv(input_csv)
 
+    y_min, y_max = 0, 2.65
+
     # Create a bar plot of the NV ratio
     plt.figure(figsize=(10, 6))
     plt.bar(df.index, df['NV Ratio'], color='skyblue')
@@ -15,6 +17,7 @@ def plot_nv_ratio(input_csv, output_image):
     plt.xlabel('Chunks of Text')
     plt.ylabel('Verb-Noun Ratio')
     plt.title('Verb to Noun Ratios Across Different Texts')
+    plt.ylim(y_min, y_max)  # Set the y-axis limits to be the same for all plots
     plt.tight_layout()  # Adjust the layout to fit everything nicely
 
     # Save the plot to the specified output path

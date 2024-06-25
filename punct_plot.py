@@ -25,11 +25,12 @@ for mark, file_name in zip(punctuation_marks, file_names):
 
     # Read the CSV file into a pandas DataFrame
     df = pd.read_csv(os.path.join(args.input_directory, file_name))
+
     # Plot the frequency of the punctuation mark in each file
     plt.figure(figsize=(10, 6))
-    plt.plot(df['Filename'], df[mark])
-    plt.title(f'Frequency of {mark} in each file')
-    plt.xlabel('File')
+    plt.bar(df.index, df[mark], color='magenta')
+    plt.title(f'Frequency of {mark.lstrip("Freq of")} in each file')
+    plt.xlabel('Chunks of Text')
     plt.ylabel('Frequency')
     plt.xticks(rotation=90)
     plt.tight_layout()

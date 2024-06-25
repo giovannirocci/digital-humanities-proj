@@ -9,12 +9,16 @@ def plot_dialogue_features(input_interjections_csv, input_pronouns_csv, output_d
     df_interjections = pd.read_csv(input_interjections_csv)
     df_pronouns = pd.read_csv(input_pronouns_csv)
 
+    y_max_interjections = 0.40
+    y_max_pronouns = 14.5
+
     # Plot for Interjection Frequency
     plt.figure(figsize=(14, 10))
     plt.bar(df_interjections.index, df_interjections['Interjection_Freq'], color='skyblue')
     plt.xlabel('Chunks of Text')
     plt.ylabel('Interjection Frequency')
     plt.title('Interjection Frequency across Texts')
+    plt.ylim(0, y_max_interjections)
     plt.savefig(f"{output_dir}/interjection_freq_plot.png", bbox_inches='tight')
     plt.clf()  # Clear the current figure
 
@@ -25,6 +29,7 @@ def plot_dialogue_features(input_interjections_csv, input_pronouns_csv, output_d
     plt.xlabel('Chunks of Text')
     plt.ylabel('Pronoun Frequency')
     plt.title('Pronoun Frequency across Texts')
+    plt.ylim(0, y_max_pronouns)
     plt.savefig(f"{output_dir}/pronoun_freq_plot.png", bbox_inches='tight')
     plt.close('all')  # Close all figures
 
