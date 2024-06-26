@@ -1,4 +1,4 @@
-Results for NV Ratio (one-sided, testing if group 1 is less):
+Results for NV Ratio (one-sided, testing if group 1 is greater):
 T-statistic: -4.733614826731777
-P-value (one-tailed): 1.6643755459237991e-06
-Group 1 has significantly lower NV Ratio than Group 2: Yes
+P-value (one-tailed): 0.9999983356244541
+Group 1 has significantly higher NV Ratio than Group 2: No
