@@ -1,0 +1,4 @@
+Results for Lexical Diversity (one-sided, testing if group 1 is greater):
+T-statistic: -5.153046104562828
+P-value (one-tailed): 0.9999997775989895
+Group 1 has significantly higher Lexical Diversity than Group 2: No

@@ -1,0 +1,4 @@
+Results for Interjection_Freq (one-sided, testing if group 1 is greater):
+T-statistic: 2.615156321443836
+P-value (one-tailed): 0.004665789459788691
+Group 1 has significantly higher Interjection_Freq than Group 2: Yes
